@@ -1,0 +1,6 @@
+from typing import Protocol
+
+
+class SecretCipherPort(Protocol):
+    def encrypt(self, plaintext: str) -> str: ...
+    def decrypt(self, ciphertext: str) -> str: ...

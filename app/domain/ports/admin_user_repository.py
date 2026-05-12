@@ -1,0 +1,9 @@
+from typing import Protocol
+
+from app.domain.entities.admin_user import AdminUser
+
+
+class AdminUserRepositoryPort(Protocol):
+    async def create(self, *, username: str, password_hash: str, permissions: list[str]) -> AdminUser: ...
+    async def get_by_username(self, username: str) -> AdminUser | None: ...
+    async def get_by_id(self, user_id: str) -> AdminUser | None: ...
